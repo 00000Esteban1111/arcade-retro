@@ -1,0 +1,14 @@
+Window.SetBackgroundTopColor(0.067, 0.078, 0.122);
+Window.SetBackgroundBottomColor(0.067, 0.078, 0.122);
+logo = Image("logo.png");
+alto = Window.GetHeight() * 0.55;
+logo = logo.Scale(alto * logo.GetWidth() / logo.GetHeight(), alto);
+s = Sprite(logo);
+s.SetPosition(Window.GetX() + Window.GetWidth() / 2 - logo.GetWidth() / 2,
+              Window.GetY() + Window.GetHeight() / 2 - logo.GetHeight() / 2, 1);
+t = 0;
+fun latir() {
+    t++;
+    s.SetOpacity(0.75 + 0.25 * Math.Cos(t * 0.06));
+}
+Plymouth.SetRefreshFunction(latir);

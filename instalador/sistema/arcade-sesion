@@ -1,0 +1,11 @@
+#!/bin/sh
+# La sesión de la máquina: solo el menú, que se vuelve a abrir si se cierra.
+xset s off -dpms s noblank
+xsetroot -solid '#11141f'
+openbox --config-file /etc/arcade/openbox.xml &
+dbus-update-activation-environment --systemd DISPLAY XAUTHORITY
+cd "$HOME/Arcade" || exit 1
+while true; do
+    python3 arcade.py --maquina
+    sleep 1
+done

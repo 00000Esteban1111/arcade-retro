@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Arcade
+Description=Pantalla de encendido de la arcade
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/arcade
+ScriptFile=/usr/share/plymouth/themes/arcade/arcade.script

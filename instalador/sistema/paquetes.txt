@@ -1,0 +1,14 @@
+# Lo que se instala en el ordenador arcade, además de la base de Ubuntu.
+# Menú
+python3-pygame fonts-dejavu-core
+# Pantalla: un servidor gráfico y un gestor de ventanas mínimo, sin escritorio
+xserver-xorg-core xserver-xorg-input-libinput xserver-xorg-video-amdgpu xinit xauth x11-xserver-utils openbox
+libgl1-mesa-dri libglx-mesa0 libegl-mesa0 mesa-vulkan-drivers
+dbus-user-session libpam-systemd polkitd
+plymouth plymouth-themes
+# Sonido
+pipewire pipewire-pulse pipewire-alsa wireplumber alsa-ucm-conf alsa-utils firmware-sof-signed
+# Emuladores
+retroarch libretro-nestopia libretro-mgba libretro-beetle-psx libretro-snes9x libretro-genesisplusgx libretro-gambatte
+mupen64plus-ui-console mupen64plus-video-glide64mk2 mupen64plus-audio-sdl mupen64plus-input-sdl mupen64plus-rsp-hle
+dolphin-emu pcsx2 mame

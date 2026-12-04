@@ -1,0 +1,18 @@
+# Juegos, carátulas y BIOS: tienen derechos de autor, nunca se suben
+/roms/*
+!/roms/demo/
+/roms/demo/*
+!/roms/demo/*.py
+/bios/
+*.iso
+*.parte
+
+# Datos y partidas de cada usuario
+/config/
+/datos.*
+/controles.json
+
+# Lo que se genera o se descarga
+__pycache__/
+/instalador/cache/
+/instalador/salida/

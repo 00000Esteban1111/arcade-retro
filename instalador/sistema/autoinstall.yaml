@@ -1,0 +1,27 @@
+#cloud-config
+# Respuestas para el instalador de Ubuntu. El disco lo pregunta elegir_disco.py.
+autoinstall:
+  version: 1
+  early-commands:
+    # En su propia pantalla (la 8); sin respuesta no se sigue
+    - openvt -c 8 -s -w -- python3 /cdrom/arcade/sistema/elegir_disco.py
+    - "! grep -q DISCO_[E]LEGIDO /autoinstall.yaml"
+  locale: es_ES.UTF-8
+  keyboard: {layout: es}
+  timezone: Europe/Madrid
+  source: {id: ubuntu-server-minimal, search_drivers: false}
+  # Sin internet a propósito: todo va en la ISO y siempre se instala lo mismo
+  network: {version: 2, ethernets: {}}
+  apt: {fallback: offline-install, geoip: false}
+  refresh-installer: {update: false}
+  kernel-crash-dumps: {enabled: false}  # reservan memoria que aprovechan los juegos
+  ssh: {install-server: false}
+  storage: {layout: {name: direct, match: {path: DISCO_ELEGIDO}}}
+  user-data: {disable_root: true}  # el usuario lo crea preparar.sh
+  late-commands:
+    - mkdir -p /target/mnt/arcade
+    - mount --bind /cdrom/arcade /target/mnt/arcade
+    - curtin in-target --target=/target -- bash /mnt/arcade/sistema/preparar.sh
+    - umount /target/mnt/arcade
+    - rmdir /target/mnt/arcade
+  shutdown: poweroff
