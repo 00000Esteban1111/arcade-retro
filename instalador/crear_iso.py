@@ -30,7 +30,7 @@ Architectures: amd64
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
 """
 XORRISO = ["xorriso", "libisoburn1t64", "libburn4t64", "libisofs6t64"]
-NO_COPIAR = {"instalador", "__pycache__", "docs", ".git", ".gitignore", "README.md", "logs", "cache", "Cache", "pulse",
+NO_COPIAR = {"instalador", "__pycache__", "docs", ".git", ".gitignore", "README.md", "LICENSE", "logs", "cache", "Cache", "pulse",
              "textures", "TimePlayed.ini"}
 COMPRIMIDOS = {".7z", ".rar", ".parte", ".part", ".crdownload"}
 

@@ -75,3 +75,8 @@ ordenadores reales y con más mandos y placas arcade.
 
 Este proyecto **no incluye juegos comerciales ni BIOS**, y no ayuda a conseguirlos. Usa solo
 copias de juegos y consolas que sean tuyos. Las marcas mencionadas son de sus propietarios.
+
+## Licencia
+
+El código tiene licencia [MIT](LICENSE): puedes usarlo y modificarlo si mantienes el aviso de
+autoría. Los emuladores y Ubuntu tienen sus propias licencias.
